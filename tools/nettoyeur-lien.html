@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nettoyeur de Liens Tracker - WebTools</title>
+    <!-- On remonte d'un dossier pour choper le design global -->
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .tool-container {
+            max-width: 700px;
+            margin: 60px auto;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 40px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .input-group {
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        textarea {
+            width: 100%;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-family: monospace;
+            font-size: 0.95rem;
+            resize: vertical;
+            min-height: 80px;
+            transition: var(--transition);
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+        }
+        .btn-action {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            width: 100%;
+            font-size: 1rem;
+        }
+        .btn-action:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-color);
+            margin-top: 10px;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .back-link:hover {
+            color: var(--text-color);
+        }
+        .success-flash {
+            color: var(--success-color);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="trust-banner">
+        🔒 Zéro serveur : Le nettoyage de l'URL s'effectue exclusivement dans votre navigateur.
+    </div>
+
+    <main class="container">
+        <div class="tool-container">
+            <a href="../index.html" class="back-link">← Retour aux outils</a>
+            
+            <h2 style="margin-bottom: 10px;">🔗 Nettoyeur de Liens Tracker</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 0.95rem;">
+                Supprimez instantanément les paramètres de pistage publicitaires et d'analyse (UTM, Facebook, Google) pour partager des liens propres.
+            </p>
+
+            <!-- URL à nettoyer -->
+            <div class="input-group">
+                <label for="dirtyUrl">Collez votre lien brut ici :</label>
+                <textarea id="dirtyUrl" placeholder="https://exemple.com/produit?utm_source=facebook&fbclid=12345&other=param"></textarea>
+            </div>
+
+            <button class="btn-action" id="cleanBtn">Nettoyer le lien</button>
+
+            <!-- Résultat propre -->
+            <div class="input-group" style="margin-top: 30px;">
+                <label for="cleanUrl">Lien nettoyé :</label>
+                <textarea id="cleanUrl" readonly placeholder="Le lien propre apparaîtra ici..."></textarea>
+                <button class="btn-action btn-secondary" id="copyBtn">Copier le lien propre</button>
+                <span class="success-flash" id="copySuccess">✓ Lien copié dans le presse-papiers !</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Logique RegEx native -->
+    <script>
+        const dirtyUrlInput = document.getElementById('dirtyUrl');
+        const cleanUrlInput = document.getElementById('cleanUrl');
+        const cleanBtn = document.getElementById('cleanBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const copySuccess = document.getElementById('copySuccess');
+
+        cleanBtn.addEventListener('click', () => {
+            const rawInput = dirtyUrlInput.value.trim();
+            
+            if (!rawInput) {
+                cleanUrlInput.value = "Veuillez entrer une URL.";
+                return;
+            }
+
+            try {
+                // Utilisation de l'API URL native pour manipuler proprement l'adresse
+                let urlObj = new URL(rawInput);
+                
+                // Liste des paramètres de tracking courants à éradiquer
+                const trackers = [
+                    'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 
+                    'utm_content', 'fbclid', 'gclid', 'gclsrc', 'dclid', 
+                    'yclid', 'twclid', 'msclkid'
+                ];
+
+                // Suppression des paramètres s'ils existent
+                trackers.forEach(tracker => {
+                    if (urlObj.searchParams.has(tracker)) {
+                        urlObj.searchParams.delete(tracker);
+                    }
+                });
+
+                // Affichage de l'URL propre
+                cleanUrlInput.value = urlObj.toString();
+                copySuccess.style.display = 'none'; // Reset du message de copie
+
+            } catch (error) {
+                // Si l'API URL plante, c'est que la chaîne n'est pas une URL parfaite. 
+                // On applique une fallback par RegEx globale au cas où.
+                let cleanString = rawInput.replace(/([\?&])(utm_[^&=]+|fbclid|gclid|gclsrc|dclid|yclid|twclid|msclkid)=[^&#]*/g, '$1');
+                // Nettoyage des esperluettes ou points d'interrogation résiduels
+                cleanString = cleanString.replace(/\?&/, '?').replace(/\?$/, '').replace(/&$/, '');
+                
+                cleanUrlInput.value = cleanString;
+                copySuccess.style.display = 'none';
+            }
+        });
+
+        // Gestion de la copie locale
+        copyBtn.addEventListener('click', () => {
+            if (cleanUrlInput.value && cleanUrlInput.value !== "Veuillez entrer une URL.") {
+                cleanUrlInput.select();
+                navigator.clipboard.writeText(cleanUrlInput.value);
+                copySuccess.style.display = 'block';
+                
+                // Masquer le message après 3 secondes
+                setTimeout(() => {
+                    copySuccess.style.display = 'none';
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
