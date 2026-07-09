@@ -1,0 +1,39 @@
+<!-- Insère ceci juste après le bloc <div class="trust-banner"> -->
+<div class="theme-toggle-container">
+    <button class="theme-btn" id="themeToggle" aria-label="Changer de thème">
+        <span id="themeIcon">🌙</span> <span id="themeText">Mode Nuit</span>
+    </button>
+</div>
+
+<!-- ... Conserve ton <header> et ton <main> intacts ... -->
+
+<!-- Insère ce script juste avant la fermeture de ta balise </body> -->
+<script>
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    // Vérifie s'il y a une préférence enregistrée dans le navigateur
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    updateToggleUI(currentTheme);
+
+    themeToggle.addEventListener('click', () => {
+        let theme = document.documentElement.getAttribute('data-theme');
+        let newTheme = (theme === 'dark') ? 'light' : 'dark';
+        
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateToggleUI(newTheme);
+    });
+
+    function updateToggleUI(theme) {
+        if (theme === 'light') {
+            themeIcon.textContent = '☀️';
+            themeText.textContent = 'Mode Jour';
+        } else {
+            themeIcon.textContent = '🌙';
+            themeText.textContent = 'Mode Nuit';
+        }
+    }
+</script>
