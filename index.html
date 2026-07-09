@@ -1,39 +1,195 @@
-<!-- Insère ceci juste après le bloc <div class="trust-banner"> -->
-<div class="theme-toggle-container">
-    <button class="theme-btn" id="themeToggle" aria-label="Changer de thème">
-        <span id="themeIcon">🌙</span> <span id="themeText">Mode Nuit</span>
-    </button>
-</div>
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebTools - Outils 100% Locaux et Sécurisés</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
 
-<!-- ... Conserve ton <header> et ton <main> intacts ... -->
+    <!-- Bandeau de Confiance Permanent -->
+    <div class="trust-banner">
+        🔒 Zéro serveur : Vos fichiers et données ne quittent jamais cet appareil. Tout s'exécute localement.
+    </div>
 
-<!-- Insère ce script juste avant la fermeture de ta balise </body> -->
-<script>
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const themeText = document.getElementById('themeText');
+    <!-- Bouton de changement de thème -->
+    <div class="theme-toggle-container">
+        <button class="theme-btn" id="themeToggle" aria-label="Changer de thème">
+            <span id="themeIcon">🌙</span> <span id="themeText">Mode Nuit</span>
+        </button>
+    </div>
 
-    // Vérifie s'il y a une préférence enregistrée dans le navigateur
-    const currentTheme = localStorage.getItem('theme') || 'dark';
-    document.documentElement.setAttribute('data-theme', currentTheme);
-    updateToggleUI(currentTheme);
+    <header>
+        <h1>Boîte à Outils Web Ultime</h1>
+        <p>Des utilitaires puissants, rapides et totalement respectueux de votre vie privée.</p>
+    </header>
 
-    themeToggle.addEventListener('click', () => {
-        let theme = document.documentElement.getAttribute('data-theme');
-        let newTheme = (theme === 'dark') ? 'light' : 'dark';
-        
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateToggleUI(newTheme);
-    });
+    <main class="container">
+        <div class="tools-grid">
+            
+            <!-- Outil 1 -->
+            <a href="tools/nettoyeur-excel.html" class="tool-card">
+                <div>
+                    <div class="tool-icon">📊</div>
+                    <h3>Nettoyeur Excel & Data</h3>
+                    <p>Supprimez les doublons et nettoyez vos fichiers .xlsx et .csv localement.</p>
+                </div>
+                <span class="badge soon">Semaine 3</span>
+            </a>
 
-    function updateToggleUI(theme) {
-        if (theme === 'light') {
-            themeIcon.textContent = '☀️';
-            themeText.textContent = 'Mode Jour';
-        } else {
-            themeIcon.textContent = '🌙';
-            themeText.textContent = 'Mode Nuit';
+            <!-- Outil 2 -->
+            <a href="tools/assistant-email.html" class="tool-card">
+                <div>
+                    <div class="tool-icon">✉️</div>
+                    <h3>Assistant E-mails</h3>
+                    <p>Générez des modèles d'e-mails professionnels rapidement avec variables.</p>
+                </div>
+                <span class="badge soon">Semaine 2</span>
+            </a>
+
+            <!-- Outil 3 -->
+            <a href="tools/compresseur-photo.html" class="tool-card">
+                <div>
+                    <div class="tool-icon">🖼️</div>
+                    <h3>Compresseur Photo</h3>
+                    <p>Réduisez le poids de vos images (PNG, JPG, WebP) sans perte de qualité.</p>
+                </div>
+                <span class="badge soon">Semaine 3</span>
+            </a>
+
+            <!-- Outil 4 -->
+            <a href="tools/generateur-cv.html" class="tool-card">
+                <div>
+                    <div class="tool-icon">📄</div>
+                    <h3>Générateur de CV Anti-ATS</h3>
+                    <p>Créez un CV optimisé pour passer les filtres des logiciels de recrutement.</p>
+                </div>
+                <span class="badge soon">Semaine 3</span>
+            </a>
+
+            <!-- Outil 5 -->
+            <a href="tools/flouteur-document.html" class="tool-card">
+                <div>
+                    <div class="tool-icon">🕶️</div>
+                    <h3>Flouteur de Documents</h3>
+                    <p>Masquez vos informations sensibles sur vos photos ou scans de documents.</p>
+                </div>
+                <span class="badge soon">Semaine 5</span>
+            </a>
+
+            <!-- Outil 6 -->
+            <a href="tools/calculateur-budget.html" class="tool-card">
+                <div>
+                    <div class="tool-icon">💰</div>
+                    <h3>Calculateur de Budget</h3>
+                    <p>Goutez vos finances avec des tableaux dynamiques et des graphiques d'export.</p>
+                </div>
+                <span class="badge soon">Semaine 3</span>
+            </a>
+
+            <!-- Outil 7 -->
+            <a href="tools/generateur-qrcode.html" class="tool-card">
+                <div>
+                    <div class="tool-icon">📱</div>
+                    <h3>Générateur QR Code</h3>
+                    <p>Générez instantanément vos codes QR en haute définition au fil de la saisie.</p>
+                </div>
+                <span class="badge soon">Semaine 3</span>
+            </a>
+
+            <!-- Outil 8 -->
+            <a href="tools/decoupeur-video.html" class="tool-card">
+                <div>
+                    <div class="tool-icon">🎬</div>
+                    <h3>Découpeur Vidéo Statuts</h3>
+                    <p>Découpez vos vidéos par blocs de 30s pour vos statuts (WhatsApp, etc.).</p>
+                </div>
+                <span class="badge soon">Semaine 6</span>
+            </a>
+
+            <!-- Outil 9 -->
+            <a href="tools/extracteur-text-ocr.html" class="tool-card">
+                <div>
+                    <div class="tool-icon">🔍</div>
+                    <h3>Extracteur de Texte (OCR)</h3>
+                    <p>Extrayez le texte brut contenu dans vos images et fichiers PDF.</p>
+                </div>
+                <span class="badge soon">Semaine 5</span>
+            </a>
+
+            <!-- Outil 10 -->
+            <a href="tools/generateur-facture.html" class="tool-card">
+                <div>
+                    <div class="tool-icon">🧾</div>
+                    <h3>Générateur de Factures</h3>
+                    <p>Éditez vos factures avec calcul automatique de la TVA et export PDF.</p>
+                </div>
+                <span class="badge soon">Semaine 3</span>
+            </a>
+
+            <!-- Outil 11 -->
+            <a href="tools/nettoyeur-lien.html" class="tool-card">
+                <div>
+                    <div class="tool-icon">🔗</div>
+                    <h3>Nettoyeur de Liens Tracker</h3>
+                    <p>Supprimez instantanément les jetons de traçage (utm, fbclid) des URLs.</p>
+                </div>
+                <!-- On change le badge puisqu'il est fonctionnel ! -->
+                <span class="badge" style="background: var(--success-color); color: white;">Disponible</span>
+            </a>
+
+            <!-- Outil 12 -->
+            <a href="tools/testeur-password.html" class="tool-card">
+                <div>
+                    <div class="tool-icon">🔑</div>
+                    <h3>Testeur de Mot de Passe</h3>
+                    <p>Analysez la robustesse de votre mot de passe et simulez le temps de crack.</p>
+                </div>
+                <span class="badge soon">Semaine 2</span>
+            </a>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 WebTools Locaux. Développé de manière éco-responsable et sécurisée.</p>
+        <div>
+            <p>Soutenir le projet :</p>
+            <a href="#" class="faucetpay-btn">💸 Faire un don via FaucetPay</a>
+        </div>
+        <a href="admin.html" class="secret-link">Espace Administration</a>
+    </footer>
+
+    <!-- Script d'activation JavaScript global -->
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        // Charger le thème sauvegardé ou appliquer 'dark' par défaut
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateToggleUI(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+            
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateToggleUI(newTheme);
+        });
+
+        function updateToggleUI(theme) {
+            if (theme === 'light') {
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Mode Jour';
+            } else {
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Mode Nuit';
+            }
         }
-    }
-</script>
+    </script>
+</body>
+</html>
