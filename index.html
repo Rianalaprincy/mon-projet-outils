@@ -3,174 +3,310 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WebTools - Outils 100% Locaux et Sécurisés</title>
+    <title>SecureToolbox - Local & Secured Web Utilities</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- Bandeau de Confiance Permanent -->
-    <div class="trust-banner">
+    <!-- Bandeau de Confiance Shodan-Style -->
+    <div class="trust-banner" data-i18n="trust_banner">
         🔒 Zéro serveur : Vos fichiers et données ne quittent jamais cet appareil. Tout s'exécute localement.
     </div>
 
-    <!-- Bouton de changement de thème -->
-    <div class="theme-toggle-container">
-        <button class="theme-btn" id="themeToggle" aria-label="Changer de thème">
-            <span id="themeIcon">🌙</span> <span id="themeText">Mode Nuit</span>
-        </button>
-    </div>
+    <!-- Navigation / Header Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span> SECURE<span class="logo-highlight">TOOLBOX</span>
+            </div>
+            <div class="nav-controls">
+                <!-- Sélecteur de Langue -->
+                <div class="lang-selector-container">
+                    <select id="langSelect" class="lang-dropdown">
+                        <option value="fr">FR</option>
+                        <option value="en">EN</option>
+                    </select>
+                </div>
+                <!-- Bouton de Thème -->
+                <button class="theme-btn" id="themeToggle" aria-label="Changer de thème">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </nav>
 
-    <header>
-        <h1>Boîte à Outils Web Ultime</h1>
-        <p>Des utilitaires puissants, rapides et totalement respectueux de votre vie privée.</p>
+    <!-- Section Héro style Shodan -->
+    <header class="hero-section">
+        <div class="hero-container">
+            <h1 data-i18n="hero_title">Boîte à Outils pour l'Internet Privé</h1>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">Des utilitaires statiques de grade cybersécurité, ultra-rapides et s'exécutant à 100% dans votre navigateur.</p>
+        </div>
     </header>
 
+    <!-- Grille des outils -->
     <main class="container">
+        
+        <!-- Section : Sécurité & Analyse -->
+        <h2 class="category-title text-red" data-i18n="cat_security">// SÉCURITÉ & CONFIDENTIALITÉ</h2>
         <div class="tools-grid">
             
-            <!-- Outil 1 -->
-            <a href="tools/nettoyeur-excel.html" class="tool-card">
-                <div>
-                    <div class="tool-icon">📊</div>
-                    <h3>Nettoyeur Excel & Data</h3>
-                    <p>Supprimez les doublons et nettoyez vos fichiers .xlsx et .csv localement.</p>
-                </div>
-                <span class="badge soon">Semaine 3</span>
-            </a>
-
-            <!-- Outil 2 -->
-            <a href="tools/assistant-email.html" class="tool-card">
-                <div>
-                    <div class="tool-icon">✉️</div>
-                    <h3>Assistant E-mails</h3>
-                    <p>Générez des modèles d'e-mails professionnels rapidement avec variables.</p>
-                </div>
-                <span class="badge soon">Semaine 2</span>
-            </a>
-
-            <!-- Outil 3 -->
-            <a href="tools/compresseur-photo.html" class="tool-card">
-                <div>
-                    <div class="tool-icon">🖼️</div>
-                    <h3>Compresseur Photo</h3>
-                    <p>Réduisez le poids de vos images (PNG, JPG, WebP) sans perte de qualité.</p>
-                </div>
-                <span class="badge soon">Semaine 3</span>
-            </a>
-
-            <!-- Outil 4 -->
-            <a href="tools/generateur-cv.html" class="tool-card">
-                <div>
-                    <div class="tool-icon">📄</div>
-                    <h3>Générateur de CV Anti-ATS</h3>
-                    <p>Créez un CV optimisé pour passer les filtres des logiciels de recrutement.</p>
-                </div>
-                <span class="badge soon">Semaine 3</span>
-            </a>
-
-            <!-- Outil 5 -->
-            <a href="tools/flouteur-document.html" class="tool-card">
-                <div>
-                    <div class="tool-icon">🕶️</div>
-                    <h3>Flouteur de Documents</h3>
-                    <p>Masquez vos informations sensibles sur vos photos ou scans de documents.</p>
-                </div>
-                <span class="badge soon">Semaine 5</span>
-            </a>
-
-            <!-- Outil 6 -->
-            <a href="tools/calculateur-budget.html" class="tool-card">
-                <div>
-                    <div class="tool-icon">💰</div>
-                    <h3>Calculateur de Budget</h3>
-                    <p>Goutez vos finances avec des tableaux dynamiques et des graphiques d'export.</p>
-                </div>
-                <span class="badge soon">Semaine 3</span>
-            </a>
-
-            <!-- Outil 7 -->
-            <a href="tools/generateur-qrcode.html" class="tool-card">
-                <div>
-                    <div class="tool-icon">📱</div>
-                    <h3>Générateur QR Code</h3>
-                    <p>Générez instantanément vos codes QR en haute définition au fil de la saisie.</p>
-                </div>
-                <span class="badge soon">Semaine 3</span>
-            </a>
-
-            <!-- Outil 8 -->
-            <a href="tools/decoupeur-video.html" class="tool-card">
-                <div>
-                    <div class="tool-icon">🎬</div>
-                    <h3>Découpeur Vidéo Statuts</h3>
-                    <p>Découpez vos vidéos par blocs de 30s pour vos statuts (WhatsApp, etc.).</p>
-                </div>
-                <span class="badge soon">Semaine 6</span>
-            </a>
-
-            <!-- Outil 9 -->
-            <a href="tools/extracteur-text-ocr.html" class="tool-card">
-                <div>
-                    <div class="tool-icon">🔍</div>
-                    <h3>Extracteur de Texte (OCR)</h3>
-                    <p>Extrayez le texte brut contenu dans vos images et fichiers PDF.</p>
-                </div>
-                <span class="badge soon">Semaine 5</span>
-            </a>
-
-            <!-- Outil 10 -->
-            <a href="tools/generateur-facture.html" class="tool-card">
-                <div>
-                    <div class="tool-icon">🧾</div>
-                    <h3>Générateur de Factures</h3>
-                    <p>Éditez vos factures avec calcul automatique de la TVA et export PDF.</p>
-                </div>
-                <span class="badge soon">Semaine 3</span>
-            </a>
-
-            <!-- Outil 11 -->
-            <a href="tools/nettoyeur-lien.html" class="tool-card">
+            <!-- Outil 11 : Nettoyeur de liens (Disponible) -->
+            <a href="tools/nettoyeur-lien.html" class="tool-card card-red">
                 <div>
                     <div class="tool-icon">🔗</div>
-                    <h3>Nettoyeur de Liens Tracker</h3>
-                    <p>Supprimez instantanément les jetons de traçage (utm, fbclid) des URLs.</p>
+                    <h3 data-i18n="tool11_title">Nettoyeur de Liens Tracker</h3>
+                    <p data-i18n="tool11_desc">Supprimez instantanément les jetons de traçage (utm, fbclid) des URLs.</p>
                 </div>
-                <!-- On change le badge puisqu'il est fonctionnel ! -->
-                <span class="badge" style="background: var(--success-color); color: white;">Disponible</span>
+                <span class="badge badge-avail" data-i18n="badge_avail">Disponible</span>
             </a>
 
-            <!-- Outil 12 -->
-            <a href="tools/testeur-password.html" class="tool-card">
+            <!-- Outil 12 : Testeur Password (Disponible) -->
+            <a href="tools/testeur-password.html" class="tool-card card-red">
                 <div>
                     <div class="tool-icon">🔑</div>
-                    <h3>Testeur de Mot de Passe</h3>
-                    <p>Analysez la robustesse de votre mot de passe et simulez le temps de crack.</p>
+                    <h3 data-i18n="tool12_title">Testeur de Mot de Passe</h3>
+                    <p data-i18n="tool12_desc">Analysez la robustesse de vos clés de sécurité et estimez le temps de brute-force.</p>
                 </div>
-                <span class="badge soon">Semaine 2</span>
+                <span class="badge badge-avail" data-i18n="badge_avail">Disponible</span>
             </a>
 
+            <!-- Outil 5 : Flouteur Document -->
+            <a href="tools/flouteur-document.html" class="tool-card card-red">
+                <div>
+                    <div class="tool-icon">🕶️</div>
+                    <h3 data-i18n="tool5_title">Flouteur de Documents</h3>
+                    <p data-i18n="tool5_desc">Masquez vos informations sensibles sur vos photos ou scans de documents.</p>
+                </div>
+                <span class="badge badge-soon" data-i18n="badge_soon">Bientôt</span>
+            </a>
+
+            <!-- Outil 9 : OCR -->
+            <a href="tools/extracteur-text-ocr.html" class="tool-card card-red">
+                <div>
+                    <div class="tool-icon">🔍</div>
+                    <h3 data-i18n="tool9_title">Extracteur de Texte (OCR)</h3>
+                    <p data-i18n="tool9_desc">Extrayez le texte brut contenu dans vos images et fichiers PDF.</p>
+                </div>
+                <span class="badge badge-soon" data-i18n="badge_soon">Bientôt</span>
+            </a>
+        </div>
+
+        <!-- Section : Développement & Contenu -->
+        <h2 class="category-title text-blue" data-i18n="cat_dev">// DÉVELOPPEMENT & MÉDIAS</h2>
+        <div class="tools-grid">
+            
+            <!-- Outil 2 : Assistant E-mails (Disponible) -->
+            <a href="tools/assistant-email.html" class="tool-card card-blue">
+                <div>
+                    <div class="tool-icon">✉️</div>
+                    <h3 data-i18n="tool2_title">Assistant E-mails</h3>
+                    <p data-i18n="tool2_desc">Générez des modèles d'e-mails professionnels rapidement à l'aide de variables.</p>
+                </div>
+                <span class="badge badge-avail" data-i18n="badge_avail">Disponible</span>
+            </a>
+
+            <!-- Outil 3 : Compresseur Photo -->
+            <a href="tools/compresseur-photo.html" class="tool-card card-blue">
+                <div>
+                    <div class="tool-icon">🖼️</div>
+                    <h3 data-i18n="tool3_title">Compresseur Photo</h3>
+                    <p data-i18n="tool3_desc">Réduisez le poids de vos images (PNG, JPG, WebP) sans perte de qualité.</p>
+                </div>
+                <span class="badge badge-soon" data-i18n="badge_soon">Bientôt</span>
+            </a>
+
+            <!-- Outil 7 : QR Code -->
+            <a href="tools/generateur-qrcode.html" class="tool-card card-blue">
+                <div>
+                    <div class="tool-icon">📱</div>
+                    <h3 data-i18n="tool7_title">Générateur QR Code</h3>
+                    <p data-i18n="tool7_desc">Générez instantanément vos codes QR en haute définition au fil de la saisie.</p>
+                </div>
+                <span class="badge badge-soon" data-i18n="badge_soon">Bientôt</span>
+            </a>
+
+            <!-- Outil 4 : CV Anti-ATS -->
+            <a href="tools/generateur-cv.html" class="tool-card card-blue">
+                <div>
+                    <div class="tool-icon">📄</div>
+                    <h3 data-i18n="tool4_title">Générateur de CV Anti-ATS</h3>
+                    <p data-i18n="tool4_desc">Créez un CV optimisé pour passer les filtres des logiciels de recrutement.</p>
+                </div>
+                <span class="badge badge-soon" data-i18n="badge_soon">Bientôt</span>
+            </a>
+        </div>
+
+        <!-- Section : Gestion & Données -->
+        <h2 class="category-title text-orange" data-i18n="cat_prod">// PRODUCTIVITÉ & DONNÉES</h2>
+        <div class="tools-grid">
+
+            <!-- Outil 1 : Nettoyeur Excel -->
+            <a href="tools/nettoyeur-excel.html" class="tool-card card-orange">
+                <div>
+                    <div class="tool-icon">📊</div>
+                    <h3 data-i18n="tool1_title">Nettoyeur Excel & Data</h3>
+                    <p data-i18n="tool1_desc">Supprimez les doublons et nettoyez vos fichiers .xlsx et .csv localement.</p>
+                </div>
+                <span class="badge badge-soon" data-i18n="badge_soon">Bientôt</span>
+            </a>
+
+            <!-- Outil 6 : Budget -->
+            <a href="tools/calculateur-budget.html" class="tool-card card-orange">
+                <div>
+                    <div class="tool-icon">💰</div>
+                    <h3 data-i18n="tool6_title">Calculateur de Budget</h3>
+                    <p data-i18n="tool6_desc">Gérez vos finances avec des tableaux dynamiques et graphiques d'exportation.</p>
+                </div>
+                <span class="badge badge-soon" data-i18n="badge_soon">Bientôt</span>
+            </a>
+
+            <!-- Outil 10 : Facture -->
+            <a href="tools/generateur-facture.html" class="tool-card card-orange">
+                <div>
+                    <div class="tool-icon">🧾</div>
+                    <h3 data-i18n="tool10_title">Générateur de Factures</h3>
+                    <p data-i18n="tool10_desc">Éditez vos factures avec calcul automatique de la TVA et exportation PDF.</p>
+                </div>
+                <span class="badge badge-soon" data-i18n="badge_soon">Bientôt</span>
+            </a>
+
+            <!-- Outil 8 : Découpeur Vidéo -->
+            <a href="tools/decoupeur-video.html" class="tool-card card-orange">
+                <div>
+                    <div class="tool-icon">🎬</div>
+                    <h3 data-i18n="tool8_title">Découpeur Vidéo Statuts</h3>
+                    <p data-i18n="tool8_desc">Découpez vos vidéos par blocs de 30 secondes pour vos statuts (WhatsApp, etc.).</p>
+                </div>
+                <span class="badge badge-soon" data-i18n="badge_soon">Bientôt</span>
+            </a>
         </div>
     </main>
 
-    <footer>
-        <p>&copy; 2026 WebTools Locaux. Développé de manière éco-responsable et sécurisée.</p>
-        <div>
-            <p>Soutenir le projet :</p>
-            <a href="#" class="faucetpay-btn">💸 Faire un don via FaucetPay</a>
-        </div>
-        <a href="admin.html" class="secret-link">Espace Administration</a>
+    <!-- Footer épuré -->
+    <footer class="footer">
+        <p>&copy; 2026 SecureToolbox. <span data-i18n="footer_text">Tous droits réservés. Exécuté de façon cryptographique et locale.</span></p>
     </footer>
 
-    <!-- Script d'activation JavaScript global -->
+    <!-- LOGIQUE JS (Thème + Traduction Automatique) -->
     <script>
+        // Dictionnaires de Traduction
+        const translations = {
+            fr: {
+                trust_banner: "🔒 Zéro serveur : Vos fichiers et données ne quittent jamais cet appareil. Tout s'exécute localement.",
+                hero_title: "Boîte à Outils pour l'Internet Privé",
+                hero_subtitle: "Des utilitaires statiques de grade cybersécurité, ultra-rapides et s'exécutant à 100% dans votre navigateur.",
+                cat_security: "// SÉCURITÉ & CONFIDENTIALITÉ",
+                cat_dev: "// DÉVELOPPEMENT & MÉDIAS",
+                cat_prod: "// PRODUCTIVITÉ & DONNÉES",
+                badge_avail: "Disponible",
+                badge_soon: "Bientôt",
+                footer_text: "Tous droits réservés. Exécuté de façon cryptographique et locale.",
+                // Outils
+                tool1_title: "Nettoyeur Excel & Data",
+                tool1_desc: "Supprimez les doublons et nettoyez vos fichiers .xlsx et .csv localement.",
+                tool2_title: "Assistant E-mails",
+                tool2_desc: "Générez des modèles d'e-mails professionnels rapidement à l'aide de variables.",
+                tool3_title: "Compresseur Photo",
+                tool3_desc: "Réduisez le poids de vos images (PNG, JPG, WebP) sans perte de qualité.",
+                tool4_title: "Générateur de CV Anti-ATS",
+                tool4_desc: "Créez un CV optimisé pour passer les filtres des logiciels de recrutement.",
+                tool5_title: "Flouteur de Documents",
+                tool5_desc: "Masquez vos informations sensibles sur vos photos ou scans de documents.",
+                tool6_title: "Calculateur de Budget",
+                tool6_desc: "Gérez vos finances avec des tableaux dynamiques et graphiques d'exportation.",
+                tool7_title: "Générateur QR Code",
+                tool7_desc: "Générez instantanément vos codes QR en haute définition au fil de la saisie.",
+                tool8_title: "Découpeur Vidéo Statuts",
+                tool8_desc: "Découpez vos vidéos par blocs de 30 secondes pour vos statuts (WhatsApp, etc.).",
+                tool9_title: "Extracteur de Texte (OCR)",
+                tool9_desc: "Extrayez le texte brut contenu dans vos images et fichiers PDF.",
+                tool10_title: "Générateur de Factures",
+                tool10_desc: "Éditez vos factures avec calcul automatique de la TVA et exportation PDF.",
+                tool11_title: "Nettoyeur de Liens Tracker",
+                tool11_desc: "Supprimez instantanément les jetons de traçage (utm, fbclid) des URLs.",
+                tool12_title: "Testeur de Mot de Passe",
+                tool12_desc: "Analysez la robustesse de vos clés de sécurité et estimez le temps de brute-force."
+            },
+            en: {
+                trust_banner: "🔒 Zero server: Your files and data never leave this device. Everything runs locally.",
+                hero_title: "Toolbox for the Private Internet",
+                hero_subtitle: "Cybersecurity-grade static utilities, ultra-fast, running 100% inside your web browser.",
+                cat_security: "// SECURITY & PRIVACY",
+                cat_dev: "// DEVELOPMENT & MEDIA",
+                cat_prod: "// PRODUCTIVITY & DATA",
+                badge_avail: "Available",
+                badge_soon: "Soon",
+                footer_text: "All rights reserved. Executed cryptographically and locally.",
+                // Tools
+                tool1_title: "Excel & Data Cleaner",
+                tool1_desc: "Remove duplicates and sanitize your .xlsx and .csv files locally.",
+                tool2_title: "Email Assistant",
+                tool2_desc: "Generate professional email templates quickly using structural variables.",
+                tool3_title: "Photo Compressor",
+                tool3_desc: "Reduce image file size (PNG, JPG, WebP) without losing visual quality.",
+                tool4_title: "Anti-ATS Resume Builder",
+                tool4_desc: "Create a tailored CV optimized to bypass automated application filters.",
+                tool5_title: "Document Blur Tool",
+                tool5_desc: "Redact and mask sensitive metadata or fields on documents and scans.",
+                tool6_title: "Budget Calculator",
+                tool6_desc: "Manage your finances with dynamic sheets and exportable dashboards.",
+                tool7_title: "QR Code Generator",
+                tool7_desc: "Instantly generate high-definition QR codes dynamically as you type.",
+                tool8_title: "Video Splitter for Statuses",
+                tool8_desc: "Slice your videos into neat 30-second clips for WhatsApp or story posts.",
+                tool9_title: "Text Extractor (OCR)",
+                tool9_desc: "Extract raw editable text content from images and PDF assets.",
+                tool10_title: "Invoice Generator",
+                tool10_desc: "Generate billing sheets with automated tax calculations and PDF export.",
+                tool11_title: "Tracker Link Cleaner",
+                tool11_desc: "Instantly strip analytic parameters (utm, fbclid) out of shared URLs.",
+                tool12_title: "Password Strength Tester",
+                tool12_desc: "Analyze your security keys and calculate computational brute-force resistance."
+            }
+        };
+
+        // 1. Détecteur automatique de langue
+        const langSelect = document.getElementById('langSelect');
+        
+        function detectLanguage() {
+            const savedLang = localStorage.getItem('lang');
+            if (savedLang) return savedLang;
+
+            // Détection via le navigateur
+            const browserLang = navigator.language || navigator.userLanguage;
+            return browserLang.startsWith('fr') ? 'fr' : 'en';
+        }
+
+        function applyLanguage(lang) {
+            document.documentElement.setAttribute('lang', lang);
+            langSelect.value = lang;
+            localStorage.setItem('lang', lang);
+
+            // Mise à jour de tous les éléments contenant data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const translationKey = element.getAttribute('data-i18n');
+                if (translations[lang][translationKey]) {
+                    element.textContent = translations[lang][translationKey];
+                }
+            });
+        }
+
+        langSelect.addEventListener('change', (e) => {
+            applyLanguage(e.target.value);
+        });
+
+        // Lancement initial de la langue
+        const initialLang = detectLanguage();
+        applyLanguage(initialLang);
+
+
+        // 2. Gestionnaire de Thème
         const themeToggle = document.getElementById('themeToggle');
         const themeIcon = document.getElementById('themeIcon');
-        const themeText = document.getElementById('themeText');
 
-        // Charger le thème sauvegardé ou appliquer 'dark' par défaut
         const savedTheme = localStorage.getItem('theme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
-        updateToggleUI(savedTheme);
+        updateThemeUI(savedTheme);
 
         themeToggle.addEventListener('click', () => {
             const currentTheme = document.documentElement.getAttribute('data-theme');
@@ -178,17 +314,11 @@
             
             document.documentElement.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
-            updateToggleUI(newTheme);
+            updateThemeUI(newTheme);
         });
 
-        function updateToggleUI(theme) {
-            if (theme === 'light') {
-                themeIcon.textContent = '☀️';
-                themeText.textContent = 'Mode Jour';
-            } else {
-                themeIcon.textContent = '🌙';
-                themeText.textContent = 'Mode Nuit';
-            }
+        function updateThemeUI(theme) {
+            themeIcon.textContent = (theme === 'light') ? '☀️' : '🌙';
         }
     </script>
 </body>
