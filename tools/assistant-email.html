@@ -91,21 +91,15 @@
         </div>
     </div>
 
-    <script>
-        const templates = {
-            demande: "Bonjour {dest},\n\nJe me permets de vous contacter afin d'obtenir des informations complémentaires concernant vos services.\n\nRestant à votre entière disposition.\n\nCordialement,\n{me}",
-            relance: "Bonjour {dest},\n\nSauf erreur de notre part, le paiement de votre facture est en retard. Merci de régulariser la situation dans les plus brefs délais.\n\nCordialement,\n{me}"
-        };
+    <script type="module">
+        import { generateEmail } from '../js/emailAssistant.js';
 
         document.getElementById('genBtn').addEventListener('click', () => {
             const type = document.getElementById('templateSelect').value;
             const dest = document.getElementById('destName').value;
             const me = document.getElementById('myName').value;
 
-            let text = templates[type];
-            text = text.replace(/{dest}/g, dest).replace(/{me}/g, me);
-
-            document.getElementById('resultOutput').value = text;
+            document.getElementById('resultOutput').value = generateEmail(type, dest, me);
         });
     </script>
 </body>
