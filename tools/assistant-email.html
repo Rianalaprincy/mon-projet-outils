@@ -98,14 +98,27 @@
         };
 
         document.getElementById('genBtn').addEventListener('click', () => {
+            const output = document.getElementById('resultOutput');
             const type = document.getElementById('templateSelect').value;
-            const dest = document.getElementById('destName').value;
-            const me = document.getElementById('myName').value;
+            const dest = document.getElementById('destName').value.trim();
+            const me = document.getElementById('myName').value.trim();
 
-            let text = templates[type];
-            text = text.replace(/{dest}/g, dest).replace(/{me}/g, me);
+            // Sans ce garde-fou, un modèle inconnu laisse `templates[type]`
+            // à `undefined` et `.replace` lève une TypeError silencieuse
+            // qui laisse le champ de rendu vide sans explication.
+            const template = templates[type];
+            if (typeof template !== 'string') {
+                console.error('Unknown email template requested:', type);
+                output.value = "Erreur : modèle de courriel introuvable.";
+                return;
+            }
 
-            document.getElementById('resultOutput').value = text;
+            if (!dest || !me) {
+                output.value = "Veuillez renseigner le nom du destinataire et votre nom.";
+                return;
+            }
+
+            output.value = template.replace(/{dest}/g, dest).replace(/{me}/g, me);
         });
     </script>
 </body>
