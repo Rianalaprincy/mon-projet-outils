@@ -137,16 +137,15 @@
                 return;
             }
 
+            const trackers = [
+                'utm_source', 'utm_medium', 'utm_campaign', 'utm_term',
+                'utm_content', 'fbclid', 'gclid', 'gclsrc', 'dclid',
+                'yclid', 'twclid', 'msclkid'
+            ];
+
             try {
                 // Utilisation de l'API URL native pour manipuler proprement l'adresse
                 let urlObj = new URL(rawInput);
-                
-                // Liste des paramètres de tracking courants à éradiquer
-                const trackers = [
-                    'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 
-                    'utm_content', 'fbclid', 'gclid', 'gclsrc', 'dclid', 
-                    'yclid', 'twclid', 'msclkid'
-                ];
 
                 // Suppression des paramètres s'ils existent
                 trackers.forEach(tracker => {
@@ -160,29 +159,59 @@
                 copySuccess.style.display = 'none'; // Reset du message de copie
 
             } catch (error) {
-                // Si l'API URL plante, c'est que la chaîne n'est pas une URL parfaite. 
-                // On applique une fallback par RegEx globale au cas où.
+                // L'API URL a rejeté l'entrée : on trace l'erreur d'origine au lieu
+                // de la masquer, puis on tente un nettoyage de secours par RegEx.
+                console.error('URL parsing failed, falling back to regex cleaner:', error);
+
                 let cleanString = rawInput.replace(/([\?&])(utm_[^&=]+|fbclid|gclid|gclsrc|dclid|yclid|twclid|msclkid)=[^&#]*/g, '$1');
                 // Nettoyage des esperluettes ou points d'interrogation résiduels
                 cleanString = cleanString.replace(/\?&/, '?').replace(/\?$/, '').replace(/&$/, '');
-                
+
+                // Le repli ne peut agir que sur une chaîne ressemblant à un lien.
+                // Sinon on signale clairement l'erreur plutôt que de renvoyer une
+                // entrée invalide en la faisant passer pour un résultat valide.
+                if (!/^https?:\/\//i.test(cleanString) && !/[?&]/.test(rawInput)) {
+                    cleanUrlInput.value = "URL invalide : impossible de nettoyer ce lien.";
+                    copySuccess.style.display = 'none';
+                    return;
+                }
+
                 cleanUrlInput.value = cleanString;
                 copySuccess.style.display = 'none';
             }
         });
 
+        const INVALID_RESULTS = [
+            "Veuillez entrer une URL.",
+            "URL invalide : impossible de nettoyer ce lien."
+        ];
+
         // Gestion de la copie locale
-        copyBtn.addEventListener('click', () => {
-            if (cleanUrlInput.value && cleanUrlInput.value !== "Veuillez entrer une URL.") {
-                cleanUrlInput.select();
-                navigator.clipboard.writeText(cleanUrlInput.value);
-                copySuccess.style.display = 'block';
-                
-                // Masquer le message après 3 secondes
-                setTimeout(() => {
-                    copySuccess.style.display = 'none';
-                }, 3000);
+        copyBtn.addEventListener('click', async () => {
+            if (!cleanUrlInput.value || INVALID_RESULTS.includes(cleanUrlInput.value)) {
+                return;
             }
+
+            cleanUrlInput.select();
+
+            try {
+                await navigator.clipboard.writeText(cleanUrlInput.value);
+                copySuccess.textContent = '✓ Lien copié dans le presse-papiers !';
+                copySuccess.style.color = 'var(--success-color)';
+            } catch (error) {
+                // Le presse-papiers peut échouer (contexte non sécurisé, permission
+                // refusée). On ne prétend pas que la copie a réussi : on informe
+                // l'utilisateur qu'il doit copier manuellement.
+                console.error('Clipboard write failed:', error);
+                copySuccess.textContent = '⚠ Copie automatique impossible. Copiez le lien manuellement (Ctrl+C).';
+                copySuccess.style.color = 'var(--accent-orange, #f59e0b)';
+            }
+
+            copySuccess.style.display = 'block';
+            // Masquer le message après 3 secondes
+            setTimeout(() => {
+                copySuccess.style.display = 'none';
+            }, 3000);
         });
     </script>
 </body>
