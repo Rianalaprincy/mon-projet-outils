@@ -122,7 +122,9 @@
     </main>
 
     <!-- Logique RegEx native -->
-    <script>
+    <script type="module">
+        import { cleanUrl } from '../js/linkCleaner.js';
+
         const dirtyUrlInput = document.getElementById('dirtyUrl');
         const cleanUrlInput = document.getElementById('cleanUrl');
         const cleanBtn = document.getElementById('cleanBtn');
@@ -130,45 +132,8 @@
         const copySuccess = document.getElementById('copySuccess');
 
         cleanBtn.addEventListener('click', () => {
-            const rawInput = dirtyUrlInput.value.trim();
-            
-            if (!rawInput) {
-                cleanUrlInput.value = "Veuillez entrer une URL.";
-                return;
-            }
-
-            try {
-                // Utilisation de l'API URL native pour manipuler proprement l'adresse
-                let urlObj = new URL(rawInput);
-                
-                // Liste des paramètres de tracking courants à éradiquer
-                const trackers = [
-                    'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 
-                    'utm_content', 'fbclid', 'gclid', 'gclsrc', 'dclid', 
-                    'yclid', 'twclid', 'msclkid'
-                ];
-
-                // Suppression des paramètres s'ils existent
-                trackers.forEach(tracker => {
-                    if (urlObj.searchParams.has(tracker)) {
-                        urlObj.searchParams.delete(tracker);
-                    }
-                });
-
-                // Affichage de l'URL propre
-                cleanUrlInput.value = urlObj.toString();
-                copySuccess.style.display = 'none'; // Reset du message de copie
-
-            } catch (error) {
-                // Si l'API URL plante, c'est que la chaîne n'est pas une URL parfaite. 
-                // On applique une fallback par RegEx globale au cas où.
-                let cleanString = rawInput.replace(/([\?&])(utm_[^&=]+|fbclid|gclid|gclsrc|dclid|yclid|twclid|msclkid)=[^&#]*/g, '$1');
-                // Nettoyage des esperluettes ou points d'interrogation résiduels
-                cleanString = cleanString.replace(/\?&/, '?').replace(/\?$/, '').replace(/&$/, '');
-                
-                cleanUrlInput.value = cleanString;
-                copySuccess.style.display = 'none';
-            }
+            cleanUrlInput.value = cleanUrl(dirtyUrlInput.value);
+            copySuccess.style.display = 'none'; // Reset du message de copie
         });
 
         // Gestion de la copie locale
