@@ -7,78 +7,36 @@
     <!-- On remonte d'un dossier pour choper le design global -->
     <link rel="stylesheet" href="../styles.css">
     <style>
-        .tool-container {
-            max-width: 700px;
-            margin: 60px auto;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 40px;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-        .input-group {
+        /* Espacement et libellés plus marqués, propres à cet outil */
+        .tool-container .input-group {
             margin-bottom: 25px;
         }
-        label {
-            display: block;
+        .tool-container label {
             margin-bottom: 8px;
+            font-size: inherit;
             font-weight: 500;
             color: var(--text-color);
         }
-        textarea {
-            width: 100%;
+        /* Zone de texte arrondie et plus grande */
+        .tool-container textarea {
             padding: 14px;
             background: rgba(0, 0, 0, 0.2);
-            border: 1px solid var(--card-border);
             border-radius: 8px;
-            color: var(--text-color);
-            font-family: monospace;
             font-size: 0.95rem;
-            resize: vertical;
             min-height: 80px;
-            transition: var(--transition);
         }
-        textarea:focus {
-            outline: none;
-            border-color: var(--accent-color);
+        .tool-container textarea:focus {
             box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
         }
-        .btn-action {
-            background: var(--accent-color);
-            color: white;
-            border: none;
+        /* Boutons arrondis, cohérents avec la carte "glass" */
+        .tool-container .btn {
             padding: 12px 24px;
             border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: var(--transition);
-            width: 100%;
             font-size: 1rem;
+            font-weight: 600;
         }
-        .btn-action:hover {
-            opacity: 0.9;
+        .tool-container .btn:hover {
             transform: translateY(-2px);
-        }
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--card-border);
-            color: var(--text-color);
-            margin-top: 10px;
-        }
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-        .back-link {
-            display: inline-block;
-            margin-bottom: 20px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: var(--transition);
-        }
-        .back-link:hover {
-            color: var(--text-color);
         }
         .success-flash {
             color: var(--success-color);
@@ -95,7 +53,7 @@
     </div>
 
     <main class="container">
-        <div class="tool-container">
+        <div class="tool-container tool-container--wide tool-container--glass">
             <a href="../index.html" class="back-link">← Retour aux outils</a>
             
             <h2 style="margin-bottom: 10px;">🔗 Nettoyeur de Liens Tracker</h2>
@@ -109,13 +67,13 @@
                 <textarea id="dirtyUrl" placeholder="https://exemple.com/produit?utm_source=facebook&fbclid=12345&other=param"></textarea>
             </div>
 
-            <button class="btn-action" id="cleanBtn">Nettoyer le lien</button>
+            <button class="btn" id="cleanBtn">Nettoyer le lien</button>
 
             <!-- Résultat propre -->
             <div class="input-group" style="margin-top: 30px;">
                 <label for="cleanUrl">Lien nettoyé :</label>
                 <textarea id="cleanUrl" readonly placeholder="Le lien propre apparaîtra ici..."></textarea>
-                <button class="btn-action btn-secondary" id="copyBtn">Copier le lien propre</button>
+                <button class="btn btn-secondary" id="copyBtn">Copier le lien propre</button>
                 <span class="success-flash" id="copySuccess">✓ Lien copié dans le presse-papiers !</span>
             </div>
         </div>

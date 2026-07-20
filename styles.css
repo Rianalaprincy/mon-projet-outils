@@ -14,6 +14,11 @@ html[data-theme="dark"] {
     
     --grid-color: rgba(255, 255, 255, 0.015);
     --nav-bg: rgba(12, 13, 18, 0.85);
+
+    /* Alias / design tokens partagés par les pages outils */
+    --accent-color: var(--accent-blue);
+    --success-color: var(--neon-green);
+    --transition: all 0.25s ease;
 }
 
 html[data-theme="light"] {
@@ -30,6 +35,11 @@ html[data-theme="light"] {
     
     --grid-color: rgba(15, 23, 42, 0.025);
     --nav-bg: rgba(248, 250, 252, 0.85);
+
+    /* Alias / design tokens partagés par les pages outils */
+    --accent-color: var(--accent-blue);
+    --success-color: var(--neon-green);
+    --transition: all 0.25s ease;
 }
 
 /* --- STRUCTURE RE-DESIGNÉE --- */
@@ -260,6 +270,118 @@ body {
     background: rgba(100, 116, 139, 0.1);
     color: var(--text-muted);
     border: 1px solid var(--card-border);
+}
+
+/* ============================================================
+   PAGES OUTILS — UTILITAIRES PARTAGÉS
+   Base commune extraite des <style> dupliqués de chaque outil.
+   La couleur d'accent de chaque page se règle via --tool-accent.
+   ============================================================ */
+
+.tool-container {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    max-width: 650px;
+    margin: 50px auto;
+    padding: 30px;
+}
+
+/* Filet coloré en haut de la carte (couleur via --tool-accent) */
+.tool-container--accent {
+    border-top: 3px solid var(--tool-accent, var(--accent-color));
+}
+
+/* Variante large et arrondie facon "glass" */
+.tool-container--wide {
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 40px;
+}
+
+.tool-container--glass {
+    border-radius: 16px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    color: var(--text-color);
+}
+
+/* Groupe de champ (les deux noms historiques sont supportés) */
+.form-group,
+.input-group {
+    margin-bottom: 20px;
+}
+
+.tool-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Champs de saisie partagés */
+.tool-container input,
+.tool-container select,
+.tool-container textarea {
+    width: 100%;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--card-border);
+    color: var(--text-color);
+    font-family: sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.tool-container textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: monospace;
+}
+
+.tool-container input:focus,
+.tool-container select:focus,
+.tool-container textarea:focus {
+    border-color: var(--tool-accent, var(--accent-color));
+}
+
+/* Boutons partagés */
+.btn {
+    background: var(--tool-accent, var(--accent-color));
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    width: 100%;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    color: var(--text-color);
+    margin-top: 10px;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
 }
 
 /* --- FOOTER SIMPLIFIÉ --- */
